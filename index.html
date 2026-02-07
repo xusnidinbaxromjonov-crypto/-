@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Smart Math Solver</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background: white;
+    width: 380px;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 92%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #c33764;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #1d2671;
+}
+
+#javob {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    animation: pop 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(30px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+@keyframes pop {
+    from {transform: scale(0.8);}
+    to {transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🧠 Math Solver</h2>
+
+    <input type="text" id="misol" placeholder="Masalan: (12+8)*3 - 10/2">
+
+    <br>
+    <button onclick="yech()">Yechib ber</button>
+
+    <div id="javob"></div>
+</div>
+
+<script>
+function yech() {
+    let misol = document.getElementById("misol").value;
+    let javobDiv = document.getElementById("javob");
+
+    try {
+        let natija = Function("return " + misol)();
+        javobDiv.innerHTML = "Javob: " + natija;
+    } catch {
+        javobDiv.innerHTML = "❌ Misolda xato bor";
+    }
+}
+</script>
+
+</body>
+</html>
